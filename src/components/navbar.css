@@ -1,0 +1,106 @@
+/* Keep page white */
+:root, html, body, #root { background: #ffffff; margin: 0; padding: 0; }
+
+/* Palette */
+:root{
+  --bg:#ffffff;
+  --text:#0b1220;
+  --hover:#f2f4f7;
+  --border:#e5e7eb;
+  --shadow:0 8px 24px rgba(2,6,23,.08);
+}
+
+/* Navbar shell */
+.app-nav{
+  padding:12px 16px;
+  background:var(--bg);
+  position:sticky; top:0; z-index:50;
+}
+.app-nav-inner{
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px;
+  padding:10px 14px; border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow);
+  color:var(--text); background:var(--bg);
+}
+.brand{ font-size:18px; font-weight:700; }
+
+/* Desktop links (center) */
+.nav-links{ display:flex; justify-content:center; gap:18px; }
+.link{ color:var(--text); text-decoration:none; font-weight:600; padding:8px 10px; border-radius:8px; }
+.link:hover,.link:focus{ background:var(--hover); }
+
+/* =============== 3-dot menu button (CSS only) =============== */
+/* Hidden by default (desktop) */
+.dot-burger{
+  display:none;
+  position:relative;
+  justify-self:end;
+  width:42px; height:42px;
+  border:1px solid var(--border);
+  background:transparent;
+  border-radius:10px;
+  cursor:pointer;
+  padding:0;
+}
+
+/* 3 vertical dots */
+.dot-burger span{
+  position:absolute;
+  left:50%;
+  width:6px; height:6px;
+  background:var(--text);
+  border-radius:50%;
+  transform:translateX(-50%);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.dot-burger span:nth-child(1){ top:10px; }
+.dot-burger span:nth-child(2){ top:50%; transform:translate(-50%,-50%); }
+.dot-burger span:nth-child(3){ bottom:10px; }
+
+/* Build a perfect centered X with pseudo elements */
+.dot-burger::before,
+.dot-burger::after{
+  content:"";
+  position:absolute;
+  top:50%; left:50%;
+  width:22px; height:2.5px;
+  background:var(--text);
+  border-radius:2px;
+  transform:translate(-50%,-50%) scaleX(0);
+  transition:transform .22s ease;
+  pointer-events:none;
+}
+
+/* When open: hide dots, show X bars centered */
+.dot-burger.is-open span{ opacity:0; }
+.dot-burger.is-open::before{ transform:translate(-50%,-50%) rotate(45deg) scaleX(1); }
+.dot-burger.is-open::after { transform:translate(-50%,-50%) rotate(-45deg) scaleX(1); }
+
+/* Mobile dropdown */
+.mobile-menu{
+  display:none;
+  max-width:1100px; margin:8px auto 0;
+  background:var(--bg);
+  border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow);
+  overflow:hidden;
+  max-height:0; opacity:0;
+  transition:max-height .22s ease, opacity .2s ease;
+}
+.mobile-menu.show{ display:block; max-height:400px; opacity:1; }
+.mobile-link{
+  display:block; padding:12px 14px;
+  color:var(--text); text-decoration:none; font-weight:600;
+  border-top:1px solid var(--border);
+}
+.mobile-link:first-child{ border-top:0; }
+.mobile-link:hover,.mobile-link:focus{ background:var(--hover); }
+
+/* ================== Responsive ================== */
+@media (max-width:768px){
+  .nav-links{ display:none; }                 /* hide links on mobile */
+  .dot-burger{ display:inline-block; }        /* show 3-dot button only on mobile */
+  .app-nav-inner{ grid-template-columns:1fr auto; } /* brand | button */
+}
+
+/* Minor polish */
+@media (max-width:420px){ .brand{ font-size:16px; } }
