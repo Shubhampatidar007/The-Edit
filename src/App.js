@@ -32,7 +32,8 @@ function App() {
     <>
       <Router>
         <Navbar title="The Edit" />
-        <Alerts alert={alert} />
+        <Alerts alert={alert} />    
+        <TextArea/>
         <Routes>
           <Route path="/" element={<TextArea />} />
           <Route path="/About" element={<About />} />
